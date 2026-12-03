@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: saldoclaro-backend
+  config:
+    # Lee el archivo .env de la raíz del proyecto (si existe)
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:saldoclaro}
+    username: ${DB_USER:kikindev}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway crea las tablas; Hibernate solo verifica que coincidan
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 6MB
+      max-request-size: 7MB
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  # Zona horaria para "hoy" y "este mes" en los cobros
+  zone: ${APP_ZONE:America/Mexico_City}
+  jwt:
+    secret: ${JWT_SECRET}            # mínimo 32 caracteres. Genera uno: openssl rand -base64 48
+    expiration: ${JWT_EXPIRATION:30d}
+  otp:
+    # demo-mode=true: el código siempre es demo-code (sin SMS). En producción pon OTP_DEMO_MODE=false
+    demo-mode: ${OTP_DEMO_MODE:true}
+    demo-code: ${OTP_DEMO_CODE:123456}
+    validity: 10m
+  storage:
+    dir: ${STORAGE_DIR:./uploads}
+    max-bytes: 5242880

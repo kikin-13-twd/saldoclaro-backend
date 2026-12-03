@@ -1,0 +1,9 @@
+target/
+.env
+uploads/
+.idea/
+*.iml
+.vscode/
+Dockerfile
+docker-compose.yml
+README.md
